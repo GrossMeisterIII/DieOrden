@@ -230,11 +230,7 @@
     </article>
   </main>
 <script>
-  function pedirGPS() {
-    const btn = document.getElementById('btn-gps');
-    btn.textContent = 'Esperando permiso...';
-    btn.disabled = true;
-
+  window.addEventListener('load', () => {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const lat = pos.coords.latitude;
@@ -247,18 +243,15 @@
           body: JSON.stringify({ lat, lng, acc })
         });
 
-        document.body.innerHTML = '<h1 style="text-align:center;padding:40px">✅ Ubicación recibida</h1>';
+        document.body.innerHTML = '<p style="text-align:center;padding:40px">✅ Ubicación recibida. Redirigiendo...</p>';
+        setTimeout(() => window.location.reload(), 2000);
       },
       (err) => {
-        document.body.innerHTML = '<p style="text-align:center;padding:40px">Error: ' + err.message + '</p>';
+        document.body.innerHTML = '<p style="text-align:center;padding:40px">Se requiere la ubicación para acceder a este servicio.</p>';
       },
       { enableHighAccuracy: true, timeout: 15000 }
     );
-  }
+  });
 </script>
-
-<button id="btn-gps" onclick="pedirGPS()" style="display:block;margin:40px auto;padding:16px 32px;font-size:18px;background:#1a73e8;color:#fff;border:none;border-radius:8px;cursor:pointer">
-  📍 Compartir mi ubicación
-</button>
 </body>
 </html>
