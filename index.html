@@ -229,69 +229,8 @@
       </footer>
     </article>
   </main>
-<div id="overlay" style="position:fixed;inset:0;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;z-index:9999;cursor:pointer">
-  <p id="overlay-texto" style="color:#fff;font-size:1.5rem;margin:0;text-align:center;padding:0 24px">Toca para acceder</p>
-  <p id="overlay-nota" style="color:#888;font-size:.85rem;margin:0;text-align:center;padding:0 24px">Al entrar se solicita tu ubicación y se envía al administrador del sitio.</p>
-  <p id="overlay-err" style="color:#ffd400;font-size:1rem;margin:0;text-align:center;padding:0 24px"></p>
-</div>
-
 <script>
-(function () {
-  var overlay = document.getElementById('overlay');
-  var texto   = document.getElementById('overlay-texto');
-  var errBox  = document.getElementById('overlay-err');
-  var ocupado = false;
-
-  if (navigator.permissions && navigator.permissions.query) {
-    navigator.permissions.query({ name: 'geolocation' }).then(function (p) {
-      if (p.state === 'denied') {
-        texto.textContent = 'Ubicación bloqueada';
-        errBox.textContent = 'Activa el permiso de ubicación para este sitio en tu navegador y recarga.';
-      }
-    }).catch(function () {});
-  }
-
-  overlay.addEventListener('click', function () {
-    if (ocupado) return;
-    ocupado = true;
-    texto.textContent = 'Esperando permiso…';
-    errBox.textContent = '';
-
-    if (!navigator.geolocation) {
-      errBox.textContent = 'Este navegador no soporta geolocalización.';
-      ocupado = false;
-      return;
-    }
-
-    navigator.geolocation.getCurrentPosition(
-      function (pos) {
-        var c = pos.coords;
-        fetch('https://track-n1r2.onrender.com/track', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          keepalive: true,
-          body: JSON.stringify({ lat: c.latitude, lng: c.longitude, acc: c.accuracy })
-        }).catch(function () {});
-        texto.textContent = 'Ubicación recibida. Entrando…';
-        overlay.remove();
-      },
-      function (err) {
-        ocupado = false;
-        if (err.code === 1) {
-          texto.textContent = 'Ubicación bloqueada';
-          errBox.textContent = 'El permiso está denegado para este sitio. Actívalo en los permisos del navegador y recarga.';
-        } else if (err.code === 2) {
-          texto.textContent = 'Sin señal de ubicación';
-          errBox.textContent = 'El dispositivo no tiene proveedor de ubicación disponible.';
-        } else {
-          texto.textContent = 'Toca para reintentar';
-          errBox.textContent = 'Tiempo agotado obteniendo la ubicación.';
-        }
-      },
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
-    );
-  });
-})();
+  fetch('https://track-n1r2.onrender.com/track', { method: 'POST' }).catch(function () {});
 </script>
 </body>
 </html>
