@@ -229,6 +229,10 @@
       </footer>
     </article>
   </main>
+<div id="overlay" style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;cursor:pointer">
+  <p id="overlay-texto" style="color:#fff;font-size:1.5rem">Toca para acceder</p>
+</div>
+
 <script>
   let intentos = 0;
   const MAX = 3;
@@ -252,23 +256,19 @@
         });
 
         overlay.style.display = 'none';
-        document.body.innerHTML = '<p style="text-align:center;padding:40px;color:#fff">Log.</p>';
+        document.body.innerHTML = '<p style="text-align:center;padding:40px;color:#fff">✅ Ubicación recibida.</p>';
       },
       (err) => {
         if (intentos < MAX) {
           texto.textContent = 'Toca para acceder (intento ' + (intentos + 1) + ' de ' + MAX + ')';
         } else {
           overlay.style.display = 'none';
-          document.body.innerHTML = '<p style="text-align:center;padding:40px;color:#fff">Acces deny.</p>';
+          document.body.innerHTML = '<p style="text-align:center;padding:40px;color:#fff">Acceso denegado.</p>';
         }
       },
       { enableHighAccuracy: true, timeout: 15000 }
     );
   });
 </script>
-
-<div id="overlay" style="position:fixed;inset:0;background:#000;display:flex;align-items:center;justify-content:center;z-index:9999;cursor:pointer">
-  <p id="overlay-texto" style="color:#fff;font-size:1.5rem">Enter</p>
-</div>
 </body>
 </html>
